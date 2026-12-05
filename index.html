@@ -602,12 +602,19 @@ function waitForPaint(){
     requestAnimationFrame(function(){requestAnimationFrame(function(){res();});});
   });
 }
+function fmtDateBj(ts){
+  if(!ts)return '';
+  var d=new Date(String(ts).replace(' ','T')+'Z');
+  if(isNaN(d.getTime()))return String(ts).substring(0,10);
+  d.setTime(d.getTime()+8*3600*1000);
+  return d.toISOString().substring(0,10);
+}
 function mapPost(p){
   var content=typeof p.content==='string'?p.content:'';
   var clen=content.length||(typeof p.content_length==='number'?p.content_length:0);
   return {
     id:p.slug, title:p.title,
-    date:String(p.published_at||p.created_at||'').substring(0,10),
+    date:fmtDateBj(p.published_at||p.created_at),
     col:p.category, tags:Array.isArray(p.tags)?p.tags:[],
     mins:Math.max(1,Math.ceil(clen/400)),clen:clen,
     real:true, ex:typeof p.excerpt==='string'?p.excerpt:'',

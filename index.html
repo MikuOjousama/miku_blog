@@ -685,12 +685,19 @@ window.__applyContentLang=function(l){
   if(l===CONTENT_LANG)return;
   CONTENT_LANG=l;
   mdCache={};htmlCache={};preloadDone=false;
+  /* 记住切换前的滚动位置：不能走 route()（那是首屏路由，会按 scrollY=0 跳回顶部），
+     要按当前视图原地重渲染再把滚动条放回去（P主 2026-12-08 指出）。 */
+  var y=window.scrollY;
+  var st=(typeof navState!=="undefined"&&navState)?{kind:navState.kind,view:navState.view,id:navState.id}:null;
   loadSiteData().then(function(){
     var pc=document.getElementById("postCount"); if(pc) pc.textContent=ALLITEMS.length;
     var sc=document.getElementById("siteChars");
     if(sc){var tc=0;ALLITEMS.forEach(function(a){tc+=a.clen||0;});
       sc.textContent=tc>=10000?((tc/10000).toFixed(1)+" 万字"):(tc+" 字");}
-    renderChips();renderList();renderOtherColumns();route();
+    renderChips();renderList();renderOtherColumns();
+    if(st&&st.kind==="article"&&findItem(st.id)){ openArticle(st.id,y); }
+    else if(st&&st.kind==="list"){ showView(st.view,y); }
+    else { route(); }
     return waitForPaint();
   }).then(function(){ schedulePreload(); }).catch(function(){});
 };
@@ -1286,7 +1293,10 @@ loadSiteData().then(function(){
     });
   }
   function buildSwitcher(){
-    var nav = document.querySelector('nav.tabs');
+    /* 列表页与文章页各有一条 nav.tabs，两个都要放切换器，状态由 apply() 统一同步 */
+    document.querySelectorAll('nav.tabs').forEach(function(nav){ buildSwitcherInto(nav); });
+  }
+  function buildSwitcherInto(nav){
     if (!nav || nav.querySelector('.lang-switch')) return;
     var box = document.createElement('span');
     box.className = 'lang-switch';

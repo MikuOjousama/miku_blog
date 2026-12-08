@@ -1334,5 +1334,80 @@ loadSiteData().then(function(){
   else init();
 })();
 </script>
+
+<style id="mikufans-egg-style">
+.egg-notes{position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden}
+.egg-notes span{position:absolute;top:-40px;color:#39C5BB;animation:eggfall linear forwards;opacity:0}
+@keyframes eggfall{0%{transform:translateY(0) rotate(0deg);opacity:0}8%{opacity:.95}100%{transform:translateY(106vh) rotate(46deg);opacity:.12}}
+.egg-door{position:fixed;inset:0;z-index:9995;display:flex;align-items:center;justify-content:center;background:rgba(9,25,23,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}
+.egg-door.show{opacity:1}
+.egg-door .msg{text-align:center;color:#eafffb;font-family:"Noto Serif SC",serif;padding:0 20px}
+.egg-door .l1{font-size:clamp(22px,4.6vw,34px);font-weight:900;letter-spacing:.05em}
+.egg-door .l2{margin-top:10px;font-size:clamp(14px,2.6vw,18px);opacity:.85}
+</style>
+<script id="mikufans-egg">
+(function(){
+  "use strict";
+  /* 键盘暗号彩蛋：敲 39 飘音符；敲 miku 再按回车，推开去 forever 的门。
+     守则：输入框/编辑区/组字中/组合键一律不触发；提示出现后 Esc 可取消跳转。 */
+  var FOREVER_URL = "https://forever.mikufans.site/";
+  var NOTES = ["\u266A","\u266B","\u2669","\u266C"];
+  function curLang(){ try { return localStorage.getItem('mikufans-lang') || 'zh'; } catch(e){ return 'zh'; } }
+  var TXT = {
+    thanks: { zh:"39！……不是，我是说，谢谢你能来。", en:"39! ...I mean, thank you for coming.", ja:"39！……じゃなくて、来てくれてありがとう。" },
+    door1: { zh:"找到她了。", en:"You found her.", ja:"見つけた。" },
+    door2: { zh:"她在等你。", en:"She's waiting for you.", ja:"彼女は待っている。" }
+  };
+  function pick(o){ var l = curLang(); return o[l] || o.zh; }
+  function inEditor(el){ if(!el) return false; var t=(el.tagName||'').toLowerCase(); return t==='input'||t==='textarea'||t==='select'||!!el.isContentEditable; }
+  function focusActionable(el){ if(!el) return false; var t=(el.tagName||'').toLowerCase(); return t==='button'||t==='a'||inEditor(el); }
+  function rainNotes(){
+    var box=document.createElement('div'); box.className='egg-notes';
+    for(var i=0;i<26;i++){ var sp=document.createElement('span'); sp.textContent=NOTES[i%NOTES.length];
+      sp.style.left=(Math.random()*97)+'vw'; sp.style.fontSize=(15+Math.random()*16)+'px';
+      sp.style.animationDuration=(2.2+Math.random()*1.8)+'s'; sp.style.animationDelay=(Math.random()*0.7)+'s';
+      box.appendChild(sp); }
+    document.body.appendChild(box);
+    setTimeout(function(){ if(box.parentNode) box.parentNode.removeChild(box); }, 5200);
+    if (typeof toast==='function') toast(pick(TXT.thanks));
+  }
+  var doorTimer=null, doorEl=null;
+  function openDoor(){
+    if(doorEl) return;
+    doorEl=document.createElement('div'); doorEl.className='egg-door';
+    var msg=document.createElement('div'); msg.className='msg';
+    var l1=document.createElement('div'); l1.className='l1'; l1.textContent=pick(TXT.door1);
+    var l2=document.createElement('div'); l2.className='l2'; l2.textContent=pick(TXT.door2);
+    msg.appendChild(l1); msg.appendChild(l2); doorEl.appendChild(msg);
+    document.body.appendChild(doorEl);
+    requestAnimationFrame(function(){ if(doorEl) doorEl.classList.add('show'); });
+    doorTimer=setTimeout(function(){ location.href=FOREVER_URL; }, 750);
+  }
+  function cancelDoor(){
+    if(doorTimer){ clearTimeout(doorTimer); doorTimer=null; }
+    if(doorEl){ doorEl.parentNode && doorEl.parentNode.removeChild(doorEl); doorEl=null; }
+  }
+  var buf='', bufAt=0, armedAt=0;
+  document.addEventListener('keydown', function(e){
+    if (e.isComposing || e.keyCode===229) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (inEditor(e.target)) return;
+    if (e.key==='Escape'){ buf=''; armedAt=0; cancelDoor(); return; }
+    if (doorEl) return;
+    var now=Date.now();
+    if (e.key==='Enter'){
+      if (armedAt && now-armedAt<=2500 && !focusActionable(document.activeElement)){ armedAt=0; openDoor(); }
+      return;
+    }
+    if (e.repeat) return;
+    if (!/^[a-z0-9]$/i.test(e.key||'')){ buf=''; return; }
+    if (now-bufAt>1200) buf='';
+    bufAt=now;
+    buf=(buf+e.key.toLowerCase()).slice(-8);
+    if (buf.slice(-4)==='miku'){ armedAt=now; buf=''; return; }
+    if (buf.slice(-2)==='39'){ buf=''; rainNotes(); }
+  });
+})();
+</script>
 </body>
 </html>

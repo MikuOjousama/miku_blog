@@ -1297,16 +1297,6 @@ loadSiteData().then(function(){
   function buildSwitcher(){
     /* 列表页与文章页各有一条 nav.tabs，两个都要放切换器，状态由 apply() 统一同步 */
     document.querySelectorAll('nav.tabs').forEach(function(nav){ buildSwitcherInto(nav); });
-    /* 阅读中也能切换：文章页吸顶阅读条、列表页吸顶控制条里各放一个迷你切换器，
-       这样读到文章中间不用先滚回顶部点按钮，滚动位置才保得住 */
-    var rbar = document.querySelector('.rbar');
-    var fsBtn = document.getElementById('fsBtn');
-    if (rbar && fsBtn && !rbar.querySelector('.lang-switch')) {
-      var rb = buildSwitcherInto(rbar, true);
-      if (rb) rbar.insertBefore(rb, fsBtn);
-    }
-    var srow = document.querySelector('.controls .searchrow');
-    if (srow && !srow.querySelector('.lang-switch')) buildSwitcherInto(srow, true);
   }
   function buildSwitcherInto(nav, mini){
     if (!nav || nav.querySelector('.lang-switch')) return null;

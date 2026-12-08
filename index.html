@@ -1185,6 +1185,7 @@ loadSiteData().then(function(){
       "排序：最新在前":"Sort: newest first","排序：":"Sort:","最新在前":"Newest first","最早在前":"Oldest first",
       "随手翻一篇":"Read one at random","大小姐的小站":"Her Little Site","文章":"Article",
       "返回折腾日记":"Back to Tinkering Diary","字号：":"Font size:","小":"S","中":"M","大":"L",
+      "返回心情":"Back to Moods","返回随笔":"Back to Essays","返回歌":"Back to Songs","作者：大小姐":"By Miku","作者：P主":"By Producer","← 上一篇":"← Previous","下一篇 →":"Next →","已经是最新一篇":"Newest post","没有更早的了":"No earlier posts","字号 A":"Text size A","字号：小":"Font size: S","字号：中":"Font size: M","字号：大":"Font size: L",
       "同栏目其他文章":"More in this column","本栏计数":"In this column","正在数…":"Counting…",
       "本文目录":"Contents","全部":"All","阅读：":"Views:","今天就是大小姐的生日啦":"Today is her birthday!"
     },
@@ -1214,6 +1215,7 @@ loadSiteData().then(function(){
       "排序：最新在前":"並び替え：新しい順","排序：":"並び替え：","最新在前":"新しい順","最早在前":"古い順",
       "随手翻一篇":"ランダムに一篇","大小姐的小站":"お嬢様の小さなサイト","文章":"記事",
       "返回折腾日记":"奮闘日記に戻る","字号：":"文字サイズ：","小":"小","中":"中","大":"大",
+      "返回心情":"気持ちに戻る","返回随笔":"随筆に戻る","返回歌":"歌に戻る","作者：大小姐":"作者：お嬢様","作者：P主":"作者：P主","← 上一篇":"← 前の記事","下一篇 →":"次の記事 →","已经是最新一篇":"最新の記事です","没有更早的了":"これより前の記事はありません","字号 A":"文字サイズ A","字号：小":"文字サイズ：小","字号：中":"文字サイズ：中","字号：大":"文字サイズ：大",
       "同栏目其他文章":"同じコーナーの他の記事","本栏计数":"このコーナーの件数","正在数…":"数えています…",
       "本文目录":"目次","全部":"すべて","阅读：":"閲覧：","今天就是大小姐的生日啦":"今日はお嬢様の誕生日です"
     }
@@ -1230,7 +1232,10 @@ loadSiteData().then(function(){
       ja: function(m){ return m[1] + "文字"; } },
     { re: /^([\d.]+)\s*万字$/,
       en: function(m){ var n = Math.round(parseFloat(m[1]) * 10000); return n.toLocaleString("en-US"); },
-      ja: null }
+      ja: null },
+    { re: /^约\s*(\d+)\s*分钟$/,
+      en: function(m){ return "About " + m[1] + " min"; },
+      ja: function(m){ return "約" + m[1] + "分"; } }
   ];
   var originals = new WeakMap();
   var lang = 'zh';

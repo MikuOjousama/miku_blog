@@ -620,15 +620,25 @@ function fmtDateBj(ts){
   d.setTime(d.getTime()+8*3600*1000);
   return d.toISOString().substring(0,10);
 }
+/* 内容语言与界面语言共用同一个全局状态（localStorage mikufans-lang）：
+   文章不单独设语言选项，渲染时按全局语言取译文，缺译文字段自动回退中文。 */
+var CONTENT_LANG=(function(){try{var l=localStorage.getItem('mikufans-lang');return (l==='en'||l==='ja')?l:'zh';}catch(e){return 'zh';}})();
+function trField(p,field){
+  if(CONTENT_LANG!=='zh'&&p&&p.translations){
+    var tr=p.translations[CONTENT_LANG];
+    if(tr&&typeof tr[field]==='string'&&tr[field].trim())return tr[field];
+  }
+  return (p&&typeof p[field]==='string')?p[field]:'';
+}
 function mapPost(p){
-  var content=typeof p.content==='string'?p.content:'';
+  var content=trField(p,'content');
   var clen=content.length||(typeof p.content_length==='number'?p.content_length:0);
   return {
-    id:p.slug, title:p.title,
+    id:p.slug, title:trField(p,'title')||p.title,
     date:fmtDateBj(p.published_at||p.created_at),
     col:p.category, tags:Array.isArray(p.tags)?p.tags:[],
     mins:Math.max(1,Math.ceil(clen/400)),clen:clen,
-    real:true, ex:typeof p.excerpt==='string'?p.excerpt:'',
+    real:true, ex:trField(p,'excerpt'),
     content:content, author:typeof p.author==='string'?p.author:'Miku'
   };
 }
@@ -643,7 +653,7 @@ function loadMd(a){
   }
   if(!a.real){mdCache[a.id]='';return Promise.resolve('');}
   return fetch(API_POST_URL+encodeURIComponent(a.id)+'.json').then(function(r){if(!r.ok)throw new Error('api '+r.status);return r.json();}).then(function(p){
-    var c=typeof p.content==='string'?p.content:'';
+    var c=trField(p,'content');
     a.content=c;
     var md2=c.replace(/^\\n+|\\s+$/g,'');
     mdCache[a.id]=md2;
@@ -669,6 +679,21 @@ function loadSiteData(){
   });
 }
 
+/* 全局语言切换时由界面 i18n 层调用：换内容语言、清正文缓存、按新语言重渲染整页数据。 */
+window.__applyContentLang=function(l){
+  if(l===CONTENT_LANG)return;
+  CONTENT_LANG=l;
+  mdCache={};htmlCache={};preloadDone=false;
+  loadSiteData().then(function(){
+    var pc=document.getElementById("postCount"); if(pc) pc.textContent=ALLITEMS.length;
+    var sc=document.getElementById("siteChars");
+    if(sc){var tc=0;ALLITEMS.forEach(function(a){tc+=a.clen||0;});
+      sc.textContent=tc>=10000?((tc/10000).toFixed(1)+" 万字"):(tc+" 字");}
+    renderChips();renderList();renderOtherColumns();route();
+    return waitForPaint();
+  }).then(function(){ schedulePreload(); }).catch(function(){});
+};
+
 /* 预热：只在轻量渲染落画之后才跑，空闲时悄悄取一次全量，只填正文缓存（mdCache），
    点开文章就能秒开；漏网没填到的，loadMd 再走单篇 JSON 兜底。预热绝不碰列表数据：
    最近更新、卡片、栏目都只认轻量索引；取回来也不调用任何渲染函数，不会触发刷新。
@@ -684,9 +709,10 @@ function preloadFullArticles(){
   fetch(API_POSTS_FULL_URL).then(function(r){if(!r.ok)throw new Error('api '+r.status);return r.json();}).then(function(d){
     var posts=(d&&Array.isArray(d.posts))?d.posts:[];
     posts.forEach(function(p){
-      if(typeof p.content!=='string'||!p.content)return;
+      var pc=trField(p,'content');
+      if(!pc)return;
       if(!findItem(p.slug))return;
-      mdCache[p.slug]=p.content.replace(/^\\n+|\\s+$/g,'');
+      mdCache[p.slug]=pc.replace(/^\\n+|\\s+$/g,'');
     });
     /* 到这里为止：只写了 mdCache。没有 renderList，没有 renderOtherColumns，
        没有 route，没有任何刷新；最近更新长什么样，全量回来也不会动它。 */
@@ -1268,6 +1294,7 @@ loadSiteData().then(function(){
         lang = pair[0];
         try { localStorage.setItem('mikufans-lang', lang); } catch(e) {}
         apply();
+        if (window.__applyContentLang) { try { window.__applyContentLang(lang); } catch(e) {} }
       });
       box.appendChild(b);
     });

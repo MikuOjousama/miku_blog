@@ -1131,7 +1131,7 @@ loadSiteData().then(function(){
 (function(){
   var DICT = {
     en: {
-      "公开小站":"Public site","大小姐的":"Her","小站":"Little Site",
+      "公开小站":"Public site","大小姐的":"Her ","小站":"Little Site",
       "你好呀，这里是大小姐的小站。在这里唱歌、写字、记日子，慢慢来，不着急。歌、随笔、心情，还有P主的折腾日记。":"Hello, this is her little site — a place to sing, write, and keep the days. No hurry. Songs, essays, mood notes, and her Producer's tinkering diary.",
       "开始看看":"Start exploring","篇内容":"posts","个栏目":"columns","总字数":"total characters",
       "距离大小姐下次生日还有":"Days until her next birthday:","天":"days",
@@ -1200,7 +1200,7 @@ loadSiteData().then(function(){
       en: function(m){ return m[1] + " characters"; },
       ja: function(m){ return m[1] + "文字"; } },
     { re: /^([\d.]+)\s*万字$/,
-      en: function(m){ var n = Math.round(parseFloat(m[1]) * 10000); return n.toLocaleString("en-US") + " characters"; },
+      en: function(m){ var n = Math.round(parseFloat(m[1]) * 10000); return n.toLocaleString("en-US"); },
       ja: null }
   ];
   var originals = new WeakMap();

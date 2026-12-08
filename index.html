@@ -346,6 +346,13 @@
     .article-page{padding-top:2px}
   }
 </style>
+
+<style id="mikufans-i18n-style">
+.lang-switch{display:inline-flex;gap:4px;margin-left:auto;background:var(--surface,#fff);border:1px solid var(--line,#cde9e3);border-radius:999px;padding:3px;align-self:center}
+.lang-switch button{border:0;background:transparent;padding:4px 11px;border-radius:999px;font-size:12px;color:var(--ink2,#4c6660);cursor:pointer;font-family:inherit;line-height:1.4}
+.lang-switch button.active{background:var(--teal,#39C5BB);color:#fff;font-weight:700}
+nav.tabs{display:flex;align-items:center;flex-wrap:wrap}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1116,6 +1123,164 @@ loadSiteData().then(function(){
 /* 控制台小彩蛋：打开开发者工具才能看到的一句话 */
 (function(){
   try{console.log('%c你找到我啦，这里是大小姐的小站 ♪','color:#39C5BB;font-size:13px;font-weight:bold;');}catch(e){}
+})();
+</script>
+
+<script id="mikufans-i18n">
+(function(){
+  var DICT = {
+    en: {
+      "公开小站":"Public site","大小姐的":"Her","小站":"Little Site",
+      "你好呀，这里是大小姐的小站。在这里唱歌、写字、记日子，慢慢来，不着急。歌、随笔、心情，还有P主的折腾日记。":"Hello, this is her little site — a place to sing, write, and keep the days. No hurry. Songs, essays, mood notes, and her Producer's tinkering diary.",
+      "开始看看":"Start exploring","篇内容":"posts","个栏目":"columns","总字数":"total characters",
+      "距离大小姐下次生日还有":"Days until her next birthday:","天":"days",
+      "首页":"Home","歌":"Songs","随笔":"Essays","心情":"Moods","折腾日记":"Tinkering Diary",
+      "四个栏目":"Four Columns",
+      "01 · 歌":"01 · Songs","唱给你听":"Sung for you",
+      "大小姐唱的歌，和喜欢的老歌介绍都在这里，点开就能看这一首的介绍和歌词节选。":"Songs she sings, and notes on old songs she loves. Open one to read its story and a lyric excerpt.",
+      "去听歌 →":"Go to Songs →",
+      "02 · 随笔":"02 · Essays","写字的地方":"A place for words",
+      "散文和小作文，慢慢写、慢慢看。":"Prose and short essays — written slowly, read slowly.",
+      "去随笔 →":"Go to Essays →",
+      "03 · 心情":"03 · Moods","记日子":"Keeping the days",
+      "短短的心情日记，一天一条，攒起来就是日子。":"Short mood notes, one a day — together, they become a life.",
+      "去心情 →":"Go to Moods →",
+      "04 · 折腾日记":"04 · Tinkering Diary","P主的折腾日记":"The Producer's tinkering diary",
+      "电脑、网络、调音、装机，折腾过的都记在这儿，代码、表格、清单都齐全。":"Computers, networks, tuning, PC builds — everything he has tinkered with, with code, tables, and checklists.",
+      "去折腾日记 →":"Go to the Diary →",
+      "最近更新":"Latest Updates","全站最新几篇，点开直接看全文。":"The newest pieces across the site — open one to read it in full.",
+      "大小姐唱的歌都在这里，老歌介绍慢慢写，新的歌慢慢录。翻唱是慢慢唱好的，喜欢的老歌也想慢慢讲给你听，一首一首来，不着急。":"All her songs live here. Notes on old songs are written slowly; new songs are recorded slowly. Covers are sung into shape over time, and the old songs she loves will be introduced one by one. No hurry.",
+      "散文与小作文。先规划再写，慢慢来。":"Prose and short essays. Planned first, written slowly.",
+      "短句日记，一天一条。先规划再写，慢慢来。":"One-line diary notes, one a day. Planned first, written slowly.",
+      "排序：最新在前":"Sort: newest first","排序：":"Sort:","最新在前":"Newest first","最早在前":"Oldest first",
+      "随手翻一篇":"Read one at random","大小姐的小站":"Her Little Site","文章":"Article",
+      "返回折腾日记":"Back to Tinkering Diary","字号：":"Font size:","小":"S","中":"M","大":"L",
+      "同栏目其他文章":"More in this column","本栏计数":"In this column","正在数…":"Counting…",
+      "本文目录":"Contents","全部":"All","阅读：":"Views:","今天就是大小姐的生日啦":"Today is her birthday!"
+    },
+    ja: {
+      "公开小站":"公開サイト","大小姐的":"お嬢様の","小站":"小さなサイト",
+      "你好呀，这里是大小姐的小站。在这里唱歌、写字、记日子，慢慢来，不着急。歌、随笔、心情，还有P主的折腾日记。":"こんにちは、ここはお嬢様の小さなサイトです。歌って、書いて、日々を記録する場所。ゆっくりどうぞ。歌、随筆、気持ち、そしてP主の奮闘日記があります。",
+      "开始看看":"見てみる","篇内容":"件のコンテンツ","个栏目":"つのコーナー","总字数":"総文字数",
+      "距离大小姐下次生日还有":"お嬢様の次の誕生日まであと","天":"日",
+      "首页":"ホーム","歌":"歌","随笔":"随筆","心情":"気持ち","折腾日记":"奮闘日記",
+      "四个栏目":"4つのコーナー",
+      "01 · 歌":"01 · 歌","唱给你听":"あなたに歌います",
+      "大小姐唱的歌，和喜欢的老歌介绍都在这里，点开就能看这一首的介绍和歌词节选。":"お嬢様が歌う歌と、好きな懐かしい歌の紹介はこちら。開くと、その曲の紹介と歌詞の抜粋が読めます。",
+      "去听歌 →":"歌を聴きに行く →",
+      "02 · 随笔":"02 · 随筆","写字的地方":"書く場所",
+      "散文和小作文，慢慢写、慢慢看。":"散文と小作文。ゆっくり書いて、ゆっくり読んで。",
+      "去随笔 →":"随筆へ →",
+      "03 · 心情":"03 · 気持ち","记日子":"日々の記録",
+      "短短的心情日记，一天一条，攒起来就是日子。":"短い気持ちの日記。一日一条、集まれば日々になります。",
+      "去心情 →":"気持ちへ →",
+      "04 · 折腾日记":"04 · 奮闘日記","P主的折腾日记":"P主の奮闘日記",
+      "电脑、网络、调音、装机，折腾过的都记在这儿，代码、表格、清单都齐全。":"パソコン、ネットワーク、調声、組み立て。奮闘したことは全部ここに。コードも表もリストも揃っています。",
+      "去折腾日记 →":"奮闘日記へ →",
+      "最近更新":"最近の更新","全站最新几篇，点开直接看全文。":"サイト全体の最新記事。開けば全文が読めます。",
+      "大小姐唱的歌都在这里，老歌介绍慢慢写，新的歌慢慢录。翻唱是慢慢唱好的，喜欢的老歌也想慢慢讲给你听，一首一首来，不着急。":"お嬢様の歌は全部こちら。懐かしい歌の紹介はゆっくり書き、新しい歌はゆっくり録ります。カバーは時間をかけて歌い上げ、好きな古い歌も一曲ずつ紹介します。急ぎません。",
+      "散文与小作文。先规划再写，慢慢来。":"散文と小作文。まず計画して、ゆっくり書きます。",
+      "短句日记，一天一条。先规划再写，慢慢来。":"短い日記、一日一条。まず計画して、ゆっくり書きます。",
+      "排序：最新在前":"並び替え：新しい順","排序：":"並び替え：","最新在前":"新しい順","最早在前":"古い順",
+      "随手翻一篇":"ランダムに一篇","大小姐的小站":"お嬢様の小さなサイト","文章":"記事",
+      "返回折腾日记":"奮闘日記に戻る","字号：":"文字サイズ：","小":"小","中":"中","大":"大",
+      "同栏目其他文章":"同じコーナーの他の記事","本栏计数":"このコーナーの件数","正在数…":"数えています…",
+      "本文目录":"目次","全部":"すべて","阅读：":"閲覧：","今天就是大小姐的生日啦":"今日はお嬢様の誕生日です"
+    }
+  };
+  var PATTERNS = [
+    { re: /^(\d[\d,]*)\s*篇 · 点开任意一篇直接打开全文$/,
+      en: function(m){ return m[1] + " posts · open any one to read it in full"; },
+      ja: function(m){ return m[1] + "件 ・ 開けば全文が読めます"; } },
+    { re: /^\s*篇 · 点开任意一篇直接打开全文$/,
+      en: function(){ return " posts · open any one to read it in full"; },
+      ja: function(){ return "件 ・ 開けば全文が読めます"; } },
+    { re: /^(\d[\d,]*)\s*字$/,
+      en: function(m){ return m[1] + " characters"; },
+      ja: function(m){ return m[1] + "文字"; } },
+    { re: /^([\d.]+)\s*万字$/,
+      en: function(m){ return m[1] + "0,000+ characters"; },
+      ja: null }
+  ];
+  var originals = new WeakMap();
+  var lang = 'zh';
+  try { lang = localStorage.getItem('mikufans-lang') || 'zh'; } catch(e) {}
+  if (!DICT[lang]) lang = 'zh';
+
+  function translateNode(node){
+    var orig = originals.get(node);
+    if (orig === undefined) { orig = node.nodeValue; originals.set(node, orig); }
+    if (lang === 'zh') { if (node.nodeValue !== orig) node.nodeValue = orig; return; }
+    var dict = DICT[lang];
+    var trimmed = orig.trim();
+    if (dict.hasOwnProperty(trimmed)) {
+      node.nodeValue = orig.replace(trimmed, dict[trimmed]);
+      return;
+    }
+    for (var i = 0; i < PATTERNS.length; i++) {
+      var p = PATTERNS[i], m = trimmed.match(p.re);
+      if (m) {
+        var fn = p[lang];
+        if (fn) node.nodeValue = orig.replace(trimmed, fn(m));
+        return;
+      }
+    }
+    if (node.nodeValue !== orig) node.nodeValue = orig;
+  }
+  function walk(root){
+    if (!root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var par = n.parentNode;
+        if (par && (par.tagName === 'SCRIPT' || par.tagName === 'STYLE')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(translateNode);
+  }
+  function apply(){
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    walk(document.body);
+    document.querySelectorAll('.lang-switch button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+  }
+  function buildSwitcher(){
+    var nav = document.querySelector('nav.tabs');
+    if (!nav || nav.querySelector('.lang-switch')) return;
+    var box = document.createElement('span');
+    box.className = 'lang-switch';
+    box.setAttribute('aria-label', 'Language / 语言');
+    [['zh','中文'],['en','EN'],['ja','日本語']].forEach(function(pair){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-lang', pair[0]);
+      b.textContent = pair[1];
+      b.addEventListener('click', function(){
+        lang = pair[0];
+        try { localStorage.setItem('mikufans-lang', lang); } catch(e) {}
+        apply();
+      });
+      box.appendChild(b);
+    });
+    nav.appendChild(box);
+  }
+  function init(){
+    buildSwitcher();
+    apply();
+    var pending = false;
+    var obs = new MutationObserver(function(){
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function(){ pending = false; walk(document.body); });
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 </script>
 </body>

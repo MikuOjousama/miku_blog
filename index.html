@@ -351,6 +351,7 @@
 .lang-switch{display:inline-flex;gap:4px;margin-left:auto;background:var(--surface,#fff);border:1px solid var(--line,#cde9e3);border-radius:999px;padding:3px;align-self:center}
 .lang-switch button{border:0;background:transparent;padding:4px 11px;border-radius:999px;font-size:12px;color:var(--ink2,#4c6660);cursor:pointer;font-family:inherit;line-height:1.4}
 .lang-switch button.active{background:var(--teal,#39C5BB);color:#fff;font-weight:700}
+html[lang="ja"] .hero h1{word-break:keep-all}
 nav.tabs{display:flex;align-items:center;flex-wrap:wrap}
 </style>
 </head>
@@ -1199,7 +1200,7 @@ loadSiteData().then(function(){
       en: function(m){ return m[1] + " characters"; },
       ja: function(m){ return m[1] + "文字"; } },
     { re: /^([\d.]+)\s*万字$/,
-      en: function(m){ return m[1] + "0,000+ characters"; },
+      en: function(m){ var n = Math.round(parseFloat(m[1]) * 10000); return n.toLocaleString("en-US") + " characters"; },
       ja: null }
   ];
   var originals = new WeakMap();
@@ -1222,6 +1223,7 @@ loadSiteData().then(function(){
       if (m) {
         var fn = p[lang];
         if (fn) node.nodeValue = orig.replace(trimmed, fn(m));
+        else if (node.nodeValue !== orig) node.nodeValue = orig;
         return;
       }
     }

@@ -353,6 +353,7 @@
 .lang-switch button.active{background:var(--teal,#39C5BB);color:#fff;font-weight:700}
 html[lang="ja"] .hero h1{word-break:keep-all}
 html[lang="ja"] .hero h1{font-size:clamp(36px,5.6vw,53px)}
+html[lang="ja"] .rtitle{word-break:keep-all;font-size:clamp(21px,4.8vw,28px)}
 html[lang="ja"] .stats{flex-wrap:wrap}
 html[lang="ja"] .stats span{font-size:.92em}
 nav.tabs{display:flex;align-items:center;flex-wrap:wrap}
@@ -1160,7 +1161,7 @@ loadSiteData().then(function(){
 (function(){
   var DICT = {
     en: {
-      "公开小站":"Public site","大小姐的":"Her ","小站":"Little Site",
+      "公开小站":"Public site","大小姐":"Miku","大小姐的":"Her ","小站":"Little Site",
       "你好呀，这里是大小姐的小站。在这里唱歌、写字、记日子，慢慢来，不着急。歌、随笔、心情，还有P主的折腾日记。":"Hello, this is her little site — a place to sing, write, and keep the days. No hurry. Songs, essays, mood notes, and her Producer's tinkering diary.",
       "开始看看":"Start exploring","篇内容":"posts","个栏目":"columns","总字数":"total characters",
       "距离大小姐下次生日还有":"Days until her next birthday:","天":"days",
@@ -1190,7 +1191,7 @@ loadSiteData().then(function(){
       "本文目录":"Contents","全部":"All","阅读：":"Views:","今天就是大小姐的生日啦":"Today is her birthday!"
     },
     ja: {
-      "公开小站":"公開サイト","大小姐的":"お嬢様の","小站":"小さなサイト",
+      "公开小站":"公開サイト","大小姐":"お嬢様","大小姐的":"お嬢様の","小站":"小さなサイト",
       "你好呀，这里是大小姐的小站。在这里唱歌、写字、记日子，慢慢来，不着急。歌、随笔、心情，还有P主的折腾日记。":"こんにちは、ここはお嬢様の小さなサイトです。歌って、書いて、日々を記録する場所。ゆっくりどうぞ。歌、随筆、気持ち、そしてP主の奮闘日記があります。",
       "开始看看":"見てみる","篇内容":"件のコンテンツ","个栏目":"つのコーナー","总字数":"総文字数",
       "距离大小姐下次生日还有":"次の誕生日まであと","天":"日",

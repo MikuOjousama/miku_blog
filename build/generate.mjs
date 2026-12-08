@@ -178,6 +178,14 @@ const dataDir = join(OUT, 'data');
 mkdirSync(dataDir, { recursive: true });
 const summaryPosts = posts.map((p) => {
   const { content, ...rest } = p;
+  // 译文在轻量索引里只带标题/摘要，正文留给单篇与全量文件（与中文同口径）
+  if (rest.translations) {
+    const tr = {};
+    for (const [l, v] of Object.entries(rest.translations)) {
+      tr[l] = { title: (v && v.title) || '', excerpt: (v && v.excerpt) || '' };
+    }
+    rest.translations = tr;
+  }
   return { ...rest, content_length: String(content || '').length };
 });
 // 数据文件一律固定地址、无版本戳（戳已于 2026-11-25 深夜拆除）：Pages 按部署供数。

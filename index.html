@@ -351,6 +351,8 @@
 .lang-switch{display:inline-flex;gap:4px;margin-left:auto;background:var(--surface,#fff);border:1px solid var(--line,#cde9e3);border-radius:999px;padding:3px;align-self:center}
 .lang-switch button{border:0;background:transparent;padding:4px 11px;border-radius:999px;font-size:12px;color:var(--ink2,#4c6660);cursor:pointer;font-family:inherit;line-height:1.4}
 .lang-switch button.active{background:var(--teal,#39C5BB);color:#fff;font-weight:700}
+.lang-switch-mini{padding:2px;margin-left:0}
+.lang-switch-mini button{padding:3px 9px;font-size:12px}
 html[lang="ja"] .hero h1{word-break:keep-all}
 html[lang="ja"] .hero h1{font-size:clamp(36px,5.6vw,53px)}
 html[lang="ja"] .rtitle{word-break:keep-all;font-size:clamp(21px,4.8vw,28px)}
@@ -1295,11 +1297,21 @@ loadSiteData().then(function(){
   function buildSwitcher(){
     /* 列表页与文章页各有一条 nav.tabs，两个都要放切换器，状态由 apply() 统一同步 */
     document.querySelectorAll('nav.tabs').forEach(function(nav){ buildSwitcherInto(nav); });
+    /* 阅读中也能切换：文章页吸顶阅读条、列表页吸顶控制条里各放一个迷你切换器，
+       这样读到文章中间不用先滚回顶部点按钮，滚动位置才保得住 */
+    var rbar = document.querySelector('.rbar');
+    var fsBtn = document.getElementById('fsBtn');
+    if (rbar && fsBtn && !rbar.querySelector('.lang-switch')) {
+      var rb = buildSwitcherInto(rbar, true);
+      if (rb) rbar.insertBefore(rb, fsBtn);
+    }
+    var srow = document.querySelector('.controls .searchrow');
+    if (srow && !srow.querySelector('.lang-switch')) buildSwitcherInto(srow, true);
   }
-  function buildSwitcherInto(nav){
-    if (!nav || nav.querySelector('.lang-switch')) return;
+  function buildSwitcherInto(nav, mini){
+    if (!nav || nav.querySelector('.lang-switch')) return null;
     var box = document.createElement('span');
-    box.className = 'lang-switch';
+    box.className = 'lang-switch' + (mini ? ' lang-switch-mini' : '');
     box.setAttribute('aria-label', 'Language / 语言');
     [['zh','中文'],['en','EN'],['ja','日本語']].forEach(function(pair){
       var b = document.createElement('button');
@@ -1315,6 +1327,7 @@ loadSiteData().then(function(){
       box.appendChild(b);
     });
     nav.appendChild(box);
+    return box;
   }
   function init(){
     buildSwitcher();

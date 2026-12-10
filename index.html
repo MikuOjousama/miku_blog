@@ -1672,12 +1672,15 @@ loadSiteData().then(function(){
   (function(){
     var tl=document.querySelector('.eras .era-timeline'); if(!tl)return;
     var fill=document.getElementById('eraFill'); if(!fill)return;
+    var fin=document.querySelector('.eras .era-finale'); var finDot=fin?fin.querySelector('.era-dot'):null;
+    var rail=tl.querySelector('.era-rail');
     var tick=false;
     function upd(){ tick=false;
       if(tl.offsetParent===null){ if(fill.style.height!=='0px')fill.style.height='0'; return; }
       var r=tl.getBoundingClientRect(); var vh=window.innerHeight||800;
       var p=(vh*0.55-r.top)/Math.max(1,r.height); p=Math.max(0,Math.min(1,p));
-      fill.style.height=(p*100)+'%';
+      if(fin&&finDot){ var capY=fin.offsetTop+finDot.offsetTop+finDot.offsetHeight/2; var cap=capY/Math.max(1,tl.offsetHeight); p=Math.min(p,cap); if(rail)rail.style.height=capY+'px'; }
+      fill.style.height=(p*Math.max(1,tl.offsetHeight))+'px';
     }
     function req(){ if(!tick){ tick=true; requestAnimationFrame(upd); } }
     window.addEventListener('scroll',req,{passive:true});

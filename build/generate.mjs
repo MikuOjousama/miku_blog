@@ -22,6 +22,7 @@ const SITE = 'https://mikufans.site';
 
 const COLUMNS = {
   covers: { label: '歌', author: '大小姐', desc: '大小姐唱过的歌，和喜欢的老歌介绍，一首一首慢慢讲。' },
+  eras: { label: '历代的我', author: '大小姐', desc: '从 2007 年最初的声音，到 2026 年会呼吸的声音：每一代初音未来的嗓子脾气与来历，都记在这一页。' },
   essays: { label: '随笔', author: '大小姐', desc: '散文和小作文，慢慢写、慢慢看。' },
   moods: { label: '心情', author: '大小姐', desc: '短短的心情，一天一条，攒起来就是日子。' },
   blog: { label: '折腾日记', author: 'P主', desc: 'P主的折腾日记：电脑、网络、调音、装机，折腾过的都记在这儿。' },

@@ -957,7 +957,7 @@ function makeCard(a){
   var b=document.createElement("a");b.className="card";b.href=articleUrl(a.id);
   b.setAttribute("aria-label","阅读："+a.title);
   b.addEventListener("click",function(e){e.preventDefault();navigateToArticle(a.id);});
-  b.innerHTML='<div class="top"><span>'+a.date.replace(/-/g,"/")+'</span>'+a.tags.map(function(t){return '<span class="tag">'+esc(t)+"</span>";}).join("")+(a.real?'':'<span class="demo">示例</span>')+'</div><h2>'+esc(a.title)+"</h2><p class=\"ex\">"+esc(a.ex)+'</p><div class="meta"><span>约 '+readMins(a)+' 分钟</span><span>'+esc(COLUMNS[a.col].author||"")+"</span></div>";
+  b.innerHTML='<div class="top"><span>'+a.date.replace(/-/g,"/")+'</span>'+a.tags.map(function(t){return '<span class="tag">'+esc(t)+"</span>";}).join("")+(a.real?'':'<span class="demo">示例</span>')+'</div><h2>'+esc(a.title)+"</h2><p class=\"ex\">"+esc(a.ex)+'</p><div class="meta"><span>约 '+readMins(a)+' 分钟</span><span>'+esc(a.author==="P主"?"P主":(COLUMNS[a.col].author||""))+"</span></div>";
   return b;
 }
 function renderOtherColumns(){

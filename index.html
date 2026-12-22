@@ -1196,7 +1196,7 @@ function drawArticle(mdText){
   var bodyHtml=htmlCache[hk];
   rcontent.innerHTML=
     '<h2 class="rtitle">'+esc(cur.title)+"</h2>"+
-    '<div class="rmeta"><span>'+cur.date.replace(/-/g,"/")+'</span><span>作者：'+esc(COLUMNS[cur.col].author||"")+"</span>"+
+    '<div class="rmeta"><span>'+cur.date.replace(/-/g,"/")+'</span><span>作者：'+esc(cur.author==="P主"?"P主":(COLUMNS[cur.col].author||""))+"</span>"+
     cur.tags.map(function(t){return '<span class="tag">'+esc(t)+"</span>";}).join("")+
     '<span>约 '+readMins(cur)+' 分钟</span></div>'+
     bodyHtml+

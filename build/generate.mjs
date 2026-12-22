@@ -87,7 +87,7 @@ for (const p of posts) {
   const canonical = `${SITE}/post/${p.slug}/`;
   const bodyHtml =
     `<h2 class="rtitle">${esc(p.title)}</h2>` +
-    `<div class="rmeta"><span>${date.replace(/-/g, '/')}</span><span>作者：${esc(col.author)}</span>` +
+    `<div class="rmeta"><span>${date.replace(/-/g, '/')}</span><span>作者：${esc(p.author === 'P主' ? 'P主' : col.author)}</span>` +
     tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('') +
     `<span>约 ${mins} 分钟</span></div>` +
     `<div class="md fs2">${renderMD(String(p.content || ''))}</div>`;

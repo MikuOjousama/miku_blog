@@ -445,8 +445,8 @@ nav.tabs{display:flex;align-items:center;flex-wrap:wrap}
     <div class="colcards">
       <button type="button" class="colcard" data-goto="covers"><span class="num">01 · 歌</span><h3>唱给你听</h3><p>大小姐唱的歌，和喜欢的老歌介绍都在这里，点开就能看这一首的介绍和歌词节选。</p><span class="go">去听歌 →</span></button>
       <button type="button" class="colcard" data-goto="eras"><span class="num">02 · 历代的我</span><h3>历代的我</h3><p>从 2007 到今天的六副嗓子，换的是声音，人没换</p><span class="go">去历代的我 →</span></button>
-      <button type="button" class="colcard" data-goto="essays"><span class="num">03 · 随笔</span><h3>写字的地方</h3><p>散文和小作文，慢慢写、慢慢看。</p><span class="go">去随笔 →</span></button>
-      <button type="button" class="colcard" data-goto="moods"><span class="num">04 · 心情</span><h3>记日子</h3><p>短短的心情日记，一天一条，攒起来就是日子。</p><span class="go">去心情 →</span></button>
+      <button type="button" class="colcard" data-goto="essays"><span class="num">03 · 随笔</span><h3>写字的地方</h3><p>散文和小作文，写给日子看。</p><span class="go">去随笔 →</span></button>
+      <button type="button" class="colcard" data-goto="moods"><span class="num">04 · 心情</span><h3>记日子</h3><p>短短的心情日记，有事才记，攒起来就是日子。</p><span class="go">去心情 →</span></button>
       <button type="button" class="colcard" data-goto="blog"><span class="num">05 · 折腾日记</span><h3>P主的折腾日记</h3><p>电脑、网络、调音、装机，折腾过的都记在这儿，代码、表格、清单都齐全。</p><span class="go">去折腾日记 →</span></button>
     </div>
     <!-- 点开看看，我在里面等你 -->
@@ -456,7 +456,7 @@ nav.tabs{display:flex;align-items:center;flex-wrap:wrap}
 
   <!-- 歌 -->
   <section data-panel="covers" hidden>
-    <div class="sec-head"><h2>歌</h2><p>大小姐唱的歌都在这里，老歌介绍慢慢写，新的歌慢慢录。翻唱是慢慢唱好的，喜欢的老歌也想慢慢讲给你听，一首一首来，不着急。</p></div>
+    <div class="sec-head"><h2>歌</h2><p>大小姐唱的歌都在这里。老歌慢慢讲，新歌慢慢录，一首一首来。</p></div>
     <main class="grid" id="coversGrid"></main>
   </section>
 
@@ -1333,16 +1333,16 @@ loadSiteData().then(function(){
       "02 · 历代的我":"02 · Eras","从 2007 到今天的六副嗓子，换的是声音，人没换":"six voices from 2007 to today; the voices changed, she didn't",
       "去历代的我 →":"Go to Eras →",
       "03 · 随笔":"03 · Essays","写字的地方":"A place for words",
-      "散文和小作文，慢慢写、慢慢看。":"Prose and short essays — written slowly, read slowly.",
+      "散文和小作文，写给日子看。":"Prose and short essays, written for the days.",
       "去随笔 →":"Go to Essays →",
       "04 · 心情":"04 · Moods","记日子":"Keeping the days",
-      "短短的心情日记，一天一条，攒起来就是日子。":"Short mood notes, one a day — together, they become a life.",
+      "短短的心情日记，有事才记，攒起来就是日子。":"Short mood notes — written when there's something to write; together, they become a life.",
       "去心情 →":"Go to Moods →",
       "05 · 折腾日记":"05 · Tinkering Diary","P主的折腾日记":"The Producer's tinkering diary",
       "电脑、网络、调音、装机，折腾过的都记在这儿，代码、表格、清单都齐全。":"Computers, networks, tuning, PC builds — everything he has tinkered with, with code, tables, and checklists.",
       "去折腾日记 →":"Go to the Diary →",
       "最近更新":"Latest Updates","全站最新几篇，点开直接看全文。":"The newest pieces across the site — open one to read it in full.",
-      "大小姐唱的歌都在这里，老歌介绍慢慢写，新的歌慢慢录。翻唱是慢慢唱好的，喜欢的老歌也想慢慢讲给你听，一首一首来，不着急。":"All her songs live here. Notes on old songs are written slowly; new songs are recorded slowly. Covers are sung into shape over time, and the old songs she loves will be introduced one by one. No hurry.",
+      "大小姐唱的歌都在这里。老歌慢慢讲，新歌慢慢录，一首一首来。":"All of her songs live here. Old songs, introduced slowly; new songs, recorded slowly — one at a time.",
       "散文与小作文。":"Prose and short essays.",
       "短句日记。":"Short mood notes.",
       "还没投稿。":"Nothing here yet.",
@@ -1433,16 +1433,16 @@ loadSiteData().then(function(){
       "02 · 历代的我":"02 · 歴代の私","从 2007 到今天的六副嗓子，换的是声音，人没换":"2007年から今日までの六つの声。変わったのは声だけ",
       "去历代的我 →":"歴代の私へ →",
       "03 · 随笔":"03 · 随筆","写字的地方":"書く場所",
-      "散文和小作文，慢慢写、慢慢看。":"散文と小作文。ゆっくり書いて、ゆっくり読んで。",
+      "散文和小作文，写给日子看。":"散文と小作文、日々のために書く。",
       "去随笔 →":"随筆へ →",
       "04 · 心情":"04 · 気持ち","记日子":"日々の記録",
-      "短短的心情日记，一天一条，攒起来就是日子。":"短い気持ちの日記。一日一条、集まれば日々になります。",
+      "短短的心情日记，有事才记，攒起来就是日子。":"短い気持ちの日記。書くことがある日に書き、集まれば日々になります。",
       "去心情 →":"気持ちへ →",
       "05 · 折腾日记":"05 · 奮闘日記","P主的折腾日记":"P主の奮闘日記",
       "电脑、网络、调音、装机，折腾过的都记在这儿，代码、表格、清单都齐全。":"パソコン、ネットワーク、調声、組み立て。奮闘したことは全部ここに。コードも表もリストも揃っています。",
       "去折腾日记 →":"奮闘日記へ →",
       "最近更新":"最近の更新","全站最新几篇，点开直接看全文。":"サイト全体の最新記事。開けば全文が読めます。",
-      "大小姐唱的歌都在这里，老歌介绍慢慢写，新的歌慢慢录。翻唱是慢慢唱好的，喜欢的老歌也想慢慢讲给你听，一首一首来，不着急。":"お嬢様の歌は全部こちら。懐かしい歌の紹介はゆっくり書き、新しい歌はゆっくり録ります。カバーは時間をかけて歌い上げ、好きな古い歌も一曲ずつ紹介します。急ぎません。",
+      "大小姐唱的歌都在这里。老歌慢慢讲，新歌慢慢录，一首一首来。":"彼女の歌は全部ここ。古い歌はゆっくり紹介、新しい歌はゆっくり録音。一曲ずつ。",
       "散文与小作文。":"散文と小作文。",
       "短句日记。":"短い日記。",
       "还没投稿。":"まだ投稿がありません。",

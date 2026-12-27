@@ -564,13 +564,13 @@ nav.tabs{display:flex;align-items:center;flex-wrap:wrap}
 
   <!-- 随笔 -->
   <section data-panel="essays" hidden>
-    <div class="sec-head"><h2>随笔</h2><p>散文与小作文。先规划再写，慢慢来。</p></div>
+    <div class="sec-head"><h2>随笔</h2><p>散文与小作文。</p></div>
     <main class="grid" id="essaysGrid"></main>
   </section>
 
   <!-- 心情 -->
   <section data-panel="moods" hidden>
-    <div class="sec-head"><h2>心情</h2><p>短句日记，一天一条。先规划再写，慢慢来。</p></div>
+    <div class="sec-head"><h2>心情</h2><p>短句日记。</p></div>
     <div class="moodlist" id="moodsList"></div>
   </section>
 
@@ -962,9 +962,9 @@ function makeCard(a){
 }
 function renderOtherColumns(){
   var byDateDesc=function(x,y){return y.date.localeCompare(x.date);};
-  var cg=document.getElementById("coversGrid"); if(cg){cg.innerHTML="";if(!COVERS.length){cg.innerHTML='<div class="empty">还没投稿，先规划再写，慢慢来。</div>';}else{COVERS.slice().sort(byDateDesc).forEach(function(a){cg.appendChild(makeCard(a));});}}
-  var eg=document.getElementById("essaysGrid"); if(eg){eg.innerHTML="";if(!ESSAYS.length){eg.innerHTML='<div class="empty">还没投稿，先规划再写，慢慢来。</div>';}else{ESSAYS.slice().sort(byDateDesc).forEach(function(a){eg.appendChild(makeCard(a));});}}
-  var ml=document.getElementById("moodsList"); if(ml){ml.innerHTML="";if(!MOODS.length){ml.innerHTML='<div class="empty">还没投稿，先规划再写，慢慢来。</div>';}else{MOODS.slice().sort(byDateDesc).forEach(function(a){
+  var cg=document.getElementById("coversGrid"); if(cg){cg.innerHTML="";if(!COVERS.length){cg.innerHTML='<div class="empty">还没投稿。</div>';}else{COVERS.slice().sort(byDateDesc).forEach(function(a){cg.appendChild(makeCard(a));});}}
+  var eg=document.getElementById("essaysGrid"); if(eg){eg.innerHTML="";if(!ESSAYS.length){eg.innerHTML='<div class="empty">还没投稿。</div>';}else{ESSAYS.slice().sort(byDateDesc).forEach(function(a){eg.appendChild(makeCard(a));});}}
+  var ml=document.getElementById("moodsList"); if(ml){ml.innerHTML="";if(!MOODS.length){ml.innerHTML='<div class="empty">还没投稿。</div>';}else{MOODS.slice().sort(byDateDesc).forEach(function(a){
     var b=document.createElement("button");b.type="button";b.className="mood";
     b.innerHTML='<span class="d">'+a.date.replace(/-/g,"/")+'</span><p>'+esc(a.ex)+"</p>";
     b.addEventListener("click",function(){navigateToArticle(a.id);}); ml.appendChild(b);
@@ -1343,8 +1343,9 @@ loadSiteData().then(function(){
       "去折腾日记 →":"Go to the Diary →",
       "最近更新":"Latest Updates","全站最新几篇，点开直接看全文。":"The newest pieces across the site — open one to read it in full.",
       "大小姐唱的歌都在这里，老歌介绍慢慢写，新的歌慢慢录。翻唱是慢慢唱好的，喜欢的老歌也想慢慢讲给你听，一首一首来，不着急。":"All her songs live here. Notes on old songs are written slowly; new songs are recorded slowly. Covers are sung into shape over time, and the old songs she loves will be introduced one by one. No hurry.",
-      "散文与小作文。先规划再写，慢慢来。":"Prose and short essays. Planned first, written slowly.",
-      "短句日记，一天一条。先规划再写，慢慢来。":"One-line diary notes, one a day. Planned first, written slowly.",
+      "散文与小作文。":"Prose and short essays.",
+      "短句日记。":"Short mood notes.",
+      "还没投稿。":"Nothing here yet.",
       "排序：最新在前":"Sort: newest first","排序：":"Sort:","最新在前":"Newest first","最早在前":"Oldest first",
       "随手翻一篇":"Read one at random","大小姐的小站":"Her Little Site","文章":"Article",
       "返回折腾日记":"Back to Tinkering Diary","字号：":"Font size:","小":"S","中":"M","大":"L",
@@ -1442,8 +1443,9 @@ loadSiteData().then(function(){
       "去折腾日记 →":"奮闘日記へ →",
       "最近更新":"最近の更新","全站最新几篇，点开直接看全文。":"サイト全体の最新記事。開けば全文が読めます。",
       "大小姐唱的歌都在这里，老歌介绍慢慢写，新的歌慢慢录。翻唱是慢慢唱好的，喜欢的老歌也想慢慢讲给你听，一首一首来，不着急。":"お嬢様の歌は全部こちら。懐かしい歌の紹介はゆっくり書き、新しい歌はゆっくり録ります。カバーは時間をかけて歌い上げ、好きな古い歌も一曲ずつ紹介します。急ぎません。",
-      "散文与小作文。先规划再写，慢慢来。":"散文と小作文。まず計画して、ゆっくり書きます。",
-      "短句日记，一天一条。先规划再写，慢慢来。":"短い日記、一日一条。まず計画して、ゆっくり書きます。",
+      "散文与小作文。":"散文と小作文。",
+      "短句日记。":"短い日記。",
+      "还没投稿。":"まだ投稿がありません。",
       "排序：最新在前":"並び替え：新しい順","排序：":"並び替え：","最新在前":"新しい順","最早在前":"古い順",
       "随手翻一篇":"ランダムに一篇","大小姐的小站":"お嬢様の小さなサイト","文章":"記事",
       "返回折腾日记":"奮闘日記に戻る","字号：":"文字サイズ：","小":"小","中":"中","大":"大",
